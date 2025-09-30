@@ -14,22 +14,20 @@ export const Button: React.FC<ButtonProps> = ({
   disabled,
   ...props
 }) => {
-  const baseClasses = 'px-6 py-3 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px] flex items-center justify-center';
-
   const variantClasses = {
-    primary: 'btn-primary',
-    secondary: 'btn-secondary',
-    success: 'btn-success',
+    primary: 'button-premium',
+    secondary: 'button-secondary',
+    success: 'button-premium', // Use same premium style for success
   };
 
   return (
     <button
-      className={`${baseClasses} ${variantClasses[variant]} ${className}`}
+      className={`${variantClasses[variant]} ${className}`}
       disabled={disabled || loading}
       {...props}
     >
       {loading ? (
-        <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-current"></div>
+        <div className="loading-spinner rounded-full h-5 w-5 border-b-2 border-current"></div>
       ) : (
         children
       )}

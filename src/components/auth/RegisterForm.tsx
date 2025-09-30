@@ -4,7 +4,7 @@ import { collection, addDoc, Timestamp } from 'firebase/firestore';
 import { db } from '../../utils/firebase';
 import { useAuth } from '../../context/AuthContext';
 import { PRACTICE_CODE, VISIT_TYPES, VACCINES } from '../../utils/constants';
-import { isValidDOB } from '../../utils/dateHelpers';
+import { isValidDOB, parseLocalDate } from '../../utils/dateHelpers';
 import { Input } from '../shared/Input';
 import { Button } from '../shared/Button';
 import { Card } from '../shared/Card';
@@ -50,7 +50,7 @@ export const RegisterForm: React.FC = () => {
     if (!formData.dateOfBirth) {
       newErrors.dateOfBirth = 'Date of birth is required';
     } else {
-      const dob = new Date(formData.dateOfBirth);
+      const dob = parseLocalDate(formData.dateOfBirth);
       if (!isValidDOB(dob)) {
         newErrors.dateOfBirth = 'Date of birth must be within the last 24 months';
       }
@@ -103,10 +103,10 @@ export const RegisterForm: React.FC = () => {
       }));
 
       // Create child document
-      await addDoc(collection(db, 'children'), {
+      const docRef = await addDoc(collection(db, 'children'), {
         userId: user.uid,
         childName: `${formData.firstName} ${formData.lastName}`,
-        dateOfBirth: Timestamp.fromDate(new Date(formData.dateOfBirth)),
+        dateOfBirth: Timestamp.fromDate(parseLocalDate(formData.dateOfBirth)),
         practiceCode: formData.practiceCode,
         createdAt: Timestamp.now(),
         personalInfo: {
@@ -123,6 +123,9 @@ export const RegisterForm: React.FC = () => {
         visits,
         immunizations
       });
+
+      // Store childId in localStorage
+      localStorage.setItem('currentChildId', docRef.id);
 
       navigate('/dashboard');
     } catch (error) {
@@ -144,18 +147,18 @@ export const RegisterForm: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
-      <Card className="w-full max-w-md">
+    <div className="min-h-screen pattern-dots flex items-center justify-center p-4" style={{ background: 'var(--surface-1)' }}>
+      <Card className="w-full max-w-md card-vignette" shine>
         <div className="text-center mb-6">
-          <h1 className="text-2xl font-serif font-bold text-gray-800 mb-2">
+          <h1 className="text-2xl font-serif font-bold text-engraved mb-2">
             Register Your Child
           </h1>
-          <p className="text-gray-600">
+          <p className="text-premium" style={{ color: 'var(--text-primary)' }}>
             Create a health passport for your little one
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-6">
           <Input
             name="firstName"
             label="Child's First Name"
@@ -195,8 +198,8 @@ export const RegisterForm: React.FC = () => {
           />
 
           {errors.general && (
-            <div className="text-red-600 text-sm text-center">
-              {errors.general}
+            <div className="text-center" style={{ color: 'var(--error)' }}>
+              <p className="text-sm text-premium">{errors.general}</p>
             </div>
           )}
 
@@ -211,11 +214,12 @@ export const RegisterForm: React.FC = () => {
         </form>
 
         <div className="text-center mt-6">
-          <p className="text-gray-600">
+          <p className="text-premium" style={{ color: 'var(--text-primary)' }}>
             Already have an account?{' '}
             <button
               onClick={() => navigate('/login')}
-              className="text-indigo-800 hover:underline"
+              className="text-premium hover:underline transition-all duration-300"
+              style={{ color: 'var(--accent)' }}
             >
               Sign in here
             </button>

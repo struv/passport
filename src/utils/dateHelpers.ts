@@ -26,3 +26,11 @@ export const isValidDOB = (dateOfBirth: Date): boolean => {
   // Child should be between 0 and 24 months old
   return monthsOld >= 0 && monthsOld <= 24 && dateOfBirth <= now;
 };
+
+// Parse date input string as local time (not UTC)
+export const parseLocalDate = (dateString: string): Date => {
+  // Input format: "YYYY-MM-DD"
+  const [year, month, day] = dateString.split('-').map(Number);
+  // Create date in local timezone (month is 0-indexed)
+  return new Date(year, month - 1, day);
+};

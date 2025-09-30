@@ -3,11 +3,9 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { Landing } from './pages/Landing';
 import { Dashboard } from './pages/Dashboard';
-import { RegisterForm } from './components/auth/RegisterForm';
+import { Register } from './pages/Register';
+import { Login } from './pages/Login';
 import { Loading } from './components/shared/Loading';
-
-// Placeholder components for now
-const Login = () => <div className="p-8">Login - Coming Soon</div>;
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, loading } = useAuth();
@@ -33,7 +31,7 @@ const AppRoutes: React.FC = () => {
   return (
     <Routes>
       <Route path="/" element={<Landing />} />
-      <Route path="/register" element={<RegisterForm />} />
+      <Route path="/register" element={<Register />} />
       <Route path="/login" element={<Login />} />
       <Route
         path="/dashboard"

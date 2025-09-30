@@ -14,7 +14,7 @@ export const Input: React.FC<InputProps> = ({
   return (
     <div className="space-y-2">
       {label && (
-        <label className="block text-sm font-medium text-gray-800">
+        <label className="block text-sm font-medium text-engraved">
           {label}
         </label>
       )}
@@ -23,7 +23,7 @@ export const Input: React.FC<InputProps> = ({
         {...props}
       />
       {error && (
-        <p className="text-sm text-red-600">{error}</p>
+        <p className="text-sm text-premium" style={{ color: 'var(--error)' }}>{error}</p>
       )}
     </div>
   );

@@ -21,7 +21,7 @@ const firebaseConfig = {
   messagingSenderId: "128765387125",
   appId: "1:128765387125:web:1027716a864a03c62b733c",
   measurementId: "G-MK35PH41CJ"
-};
+};when 
 Practice Code: KTDOC2025
 Clinic ID: ktdoctor
 AUTHENTICATION FLOW
