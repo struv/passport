@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { collection, query, where, getDocs, Timestamp } from 'firebase/firestore';
+import { collection, query, where, getDocs } from 'firebase/firestore';
 import { db } from '../../utils/firebase';
 import { useAuth } from '../../context/AuthContext';
 import { PRACTICE_CODE } from '../../utils/constants';
@@ -95,7 +95,7 @@ export const LoginForm: React.FC = () => {
       console.log('Query results:', querySnapshot.size, 'documents found');
 
       // Filter results by matching date (ignoring time)
-      let matchingDoc = null;
+      let matchingDoc: any = null;
       querySnapshot.forEach((doc) => {
         const data = doc.data();
         const storedDOB = data.dateOfBirth.toDate();

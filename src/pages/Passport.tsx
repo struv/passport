@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Calendar, Activity, Award, Heart } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Calendar, Activity, Award } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '../utils/firebase';
