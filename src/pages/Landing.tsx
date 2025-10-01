@@ -25,8 +25,12 @@ export const Landing: React.FC = () => {
         <div className="max-w-4xl mx-auto mb-12">
           <Card className="text-center p-8 card-vignette" shine>
             <div className="mb-8">
-              <div className="passport-card w-32 h-32 mx-auto mb-6 flex items-center justify-center">
-                <Heart className="h-16 w-16 text-primary drop-shadow-md" />
+              <div className="passport-card w-32 h-32 mx-auto mb-6 flex items-center justify-center overflow-hidden">
+                <img
+                  src="/img/biometric-passport-icon.png"
+                  alt="Biometric Passport"
+                  className="w-full h-full object-contain"
+                />
               </div>
               <h2 className="text-3xl font-serif font-bold text-engraved mb-4">
                 Your Child's Health in Your Hands
